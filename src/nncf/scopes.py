@@ -246,7 +246,7 @@ def _check_ignored_scope_strictly_matched(ignored_scope: IgnoredScope, matched_i
         or unmatched_ignored_scope.patterns
         or unmatched_ignored_scope.subgraphs
     ):
-        raise nncf.ValidationError(_error_unmatched_ignored_scope(unmatched_ignored_scope))
+        nncf_logger.warning(_error_unmatched_ignored_scope(unmatched_ignored_scope))
 
 
 def get_ignored_node_names_from_ignored_scope(
