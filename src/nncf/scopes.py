@@ -262,6 +262,18 @@ def get_ignored_node_names_from_ignored_scope(
     :param strict: Whether all ignored_scopes must match at least one node or not.
     :return: NNCF node names from given NNCFGraph specified in given ignored scope.
     """
+    # DEBUG: dump all node names containing 'linear' or in layer 27
+    all_names = sorted([node.node_name for node in nncf_graph.nodes.values()])
+    nncf_logger.warning("=== DEBUG: NNCFGraph has %d nodes ===", len(all_names))
+    linear_nodes = [n for n in all_names if "linear" in n.lower()]
+    nncf_logger.warning("=== DEBUG: %d nodes contain 'linear' ===", len(linear_nodes))
+    for n in linear_nodes:
+        nncf_logger.warning("  LINEAR NODE: %s", n)
+    layer27_nodes = [n for n in all_names if "layers.27" in n]
+    nncf_logger.warning("=== DEBUG: %d nodes in layer 27 ===", len(layer27_nodes))
+    for n in layer27_nodes:
+        nncf_logger.warning("  LAYER27 NODE: %s", n)
+
     matched_ignored_scope, matches = get_matched_ignored_scope_info(ignored_scope, [nncf_graph])
     if strict:
         _check_ignored_scope_strictly_matched(ignored_scope, matched_ignored_scope)
